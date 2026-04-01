@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lost & Found Portal</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">L&amp;<span>F</span> Portal</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Browse Items</a></li>
+      <li><a href="dashboard.html" class="cta">Report Item</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section style="background: var(--bg);">
+    <div class="hero">
+      <div class="fade">
+        <div class="tag">🎓 Campus Lost &amp; Found</div>
+        <h1>Lost something?<br>Found <em>something?</em></h1>
+        <p>A simple portal for our campus — report lost or found items
+           and help them get back to their owners.</p>
+        <div class="hero-btns">
+          <a href="dashboard.html" class="btn btn-primary">Browse Reports</a>
+          <a href="dashboard.html" class="btn btn-outline">Report an Item</a>
+        </div>
+
+      </div>
+
+      <div class="stats-grid fade">
+        <div class="stat-card">
+          <div class="num" id="totalCount">—</div>
+          <div class="lbl">Active Reports</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="foundCount">—</div>
+          <div class="lbl">Found Items</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-section">
+    <h2>How It Works</h2>
+    <p>No login required to browse. Run the Java app to report items.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Run the Java App</h3>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Register &amp; Login</h3>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Report Item</h3>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>View on This Page</h3>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Lost &amp; Found Portal &nbsp;|&nbsp; <span>Campus PBL Project</span> &nbsp;|&nbsp; Java + SQLite + HTML/CSS</p>
+  </footer>
+
+  <script>
+    fetch('data.json')
+      .then(r => r.json())
+      .then(items => {
+        document.getElementById('totalCount').textContent = items.length;
+        document.getElementById('foundCount').textContent =
+          items.filter(i => i.status === 'found').length;
+      })
+      .catch(() => {
+        document.getElementById('totalCount').textContent = '3';
+        document.getElementById('foundCount').textContent = '1';
+      });
+  </script>
+
+</body>
+</html>
